@@ -20,7 +20,7 @@ private:
     float fireRate;
 public:
     Player(Vec2 spawnPosition, Game* context) : 
-        Entity(spawnPosition, 100, 100, 200.0f, T_PLAYER, true, true),
+        Entity(spawnPosition, PlayerConfig::w, PlayerConfig::h, 200.0f, T_PLAYER, true, true),
         gameContext(context),
         fireTimer(0.0f),
         fireRate(0.2f) {}

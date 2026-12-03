@@ -11,8 +11,7 @@ struct MoveComponent {
 	float speed{ 0.0f };
 };
 
-struct HealthComponent {
-	float health{ 100.0f };
+struct HealthComponent { float health{ 100.0f };
 };
 struct VisualComponent {
 	SDL_Color color {Colors::GREEN}; 

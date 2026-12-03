@@ -32,35 +32,60 @@ void Player::draw(Display& display, const Camera& camera) {
 
 void Player::update(float deltatime) {
     if (!isActive()) return;
+
     const bool* keystate = SDL_GetKeyboardState(NULL);
+    gameContext->goingToColideTile(this, 0.0f, 0.0f);
+
     if (fireTimer > 0.0f) {
         fireTimer -= deltatime;
     }
-  
+
+    const float movement = mc.speed * deltatime;
+
     if (keystate[SDL_SCANCODE_W]) {
-        if (!gameContext->goingToColide(this, 0.0f, -mc.speed * deltatime)) {
-            tc.worldPosition.y -= mc.speed * deltatime;
+        float dx = 0.0f;
+        float dy = -movement;
+
+        if (!gameContext->goingToColide(this, dx, dy) &&
+            !gameContext->reachedEndMap(this, dx, dy)) {
+            tc.worldPosition.y += dy;
         }
     }
-   
+
     if (keystate[SDL_SCANCODE_S]) {
-        if (!gameContext->goingToColide(this, 0.0f, mc.speed * deltatime)) {
-            tc.worldPosition.y += mc.speed * deltatime;
+        float dx = 0.0f;
+        float dy = movement;
+
+        if (!gameContext->goingToColide(this, dx, dy) &&
+            !gameContext->reachedEndMap(this, dx, dy)) {
+            tc.worldPosition.y += dy;
         }
     }
-    
+
     if (keystate[SDL_SCANCODE_A]) {
-        if (!gameContext->goingToColide(this, -mc.speed * deltatime, 0.0f)) {
-            tc.worldPosition.x -= mc.speed * deltatime;
+        float dx = -movement;
+        float dy = 0.0f;
+
+        if (!gameContext->goingToColide(this, dx, dy) &&
+            !gameContext->reachedEndMap(this, dx, dy)) {
+            tc.worldPosition.x += dx;
         }
     }
+
     if (keystate[SDL_SCANCODE_D]) {
-        if (!gameContext->goingToColide(this, mc.speed * deltatime, 0.0f)) {
-            tc.worldPosition.x += mc.speed * deltatime;
+        float dx = movement;
+        float dy = 0.0f;
+
+        if (!gameContext->goingToColide(this, dx, dy) &&
+            !gameContext->reachedEndMap(this, dx, dy)) {
+            tc.worldPosition.x += dx;
         }
     }
-    if (keystate[SDL_SCANCODE_P] && fireTimer <= 0.0f) {
+    if (keystate[SDL_SCANCODE_P]) {
         shoot();
+
     }
-       
+
 }
+       
+

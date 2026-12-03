@@ -11,28 +11,49 @@
 #include "Camera.hpp"
 #include "Timer.hpp"
 #include "Vec2.hpp"
+#include "Constants.hpp"
 
 class Game {
+
 private:
     Display display;
     Player player;
     Timer timer;
     Camera camera;
-    Enemy enemy;
     std::vector<Entity*> entities;
-    std::array<Bullet, MAX_NUM_BULLETS> bullets;
-    std::array<Enemy, MAX_ENEMIES> enemies; 
+    std::array<Bullet, GameConfig::MAX_NUM_BULLETS> bullets;
+    std::array<Enemy, GameConfig::MAX_ENEMIES> enemies;
+    int map[GameConfig::MAP_HEIGHT][GameConfig::MAP_WIDTH] = {
+     { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 },
+     { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1 },
+     { 1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1 },
+     { 1,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,1,1,0,1 },
+     { 1,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1 },
+     { 1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1 },
+     { 1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1 },
+     { 1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1 },
+     { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+     { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }
+    };
     void initEnemies(int nEnemies);
 public:
+   
     Game() :
-        display("2D Platformer", 600, 600),
-        player({ 200.0f, 200.0f }, this),
-        enemy({ 400.0f, 400.0f }),
-        camera(),
+        display("2D Platformer"),
+        player({ 0.0f, (GameConfig::WORLD_HEIGHT - GameConfig::TILE_SIZE) - PlayerConfig::h}, this),
         timer() {
-        entities.reserve(MAX_NUM_ENTITIES);
+        entities.reserve(GameConfig::MAX_NUM_ENTITIES);
         entities.push_back(&player);
-        entities.push_back(&enemy);
         for (Bullet& b : bullets) b.setGameContext(this);   
         initEnemies(20);
     }
@@ -40,7 +61,12 @@ public:
     std::vector<Entity*>& getEntities() { return entities; }
     void spawnBullet(Vec2 pos, Entity* shooter);
     Entity* goingToColide(Entity* entity, float dx, float dy);
+    bool goingToColideTile(Entity* entity, float dx, float dy);
+    void entityReachedEnd(Entity* entity);
     void tDamage(Entity* inflictor, Entity* attacker, float damage); //quake inspired
     void drawEntities();
     void updateEntities(float deltatime);
+    void drawMap();
+    bool reachedEndMap(Entity* entity, float dx, float dy);
+    std::pair<int, int> getTilePosition(Entity* entity);
 };

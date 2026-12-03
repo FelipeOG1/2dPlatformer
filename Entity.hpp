@@ -10,7 +10,7 @@ class Camera;
 class Entity {
 	
 	bool active;
-	
+	SDL_FRect collisionBox;
 public:
     enum EntityType{
 		T_PLAYER,
@@ -19,7 +19,7 @@ public:
 	} type;
 
     
-  TransformComponent tc;
+	TransformComponent tc;
 	MoveComponent mc;
 	HealthComponent hc;
 	VisualComponent vc;
@@ -46,5 +46,13 @@ public:
 	void setActive(bool status) { active = status; }
 	void setColor(SDL_Color color) { vc.color = color; }
 	SDL_Color getColor() const { return vc.color; }
-  void setPosition(Vec2 pos) { this->tc.worldPosition = pos; } 
+	void setPosition(Vec2 pos) { this->tc.worldPosition = pos; }
+	SDL_FRect getColisionBox() const {
+		return {
+			tc.worldPosition.x,
+			tc.worldPosition.y,
+			static_cast<float>(tc.w),
+			static_cast<float>(tc.h)
+		};
+	}
 };

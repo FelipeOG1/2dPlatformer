@@ -1,24 +1,63 @@
 #include "Engine.hpp"
 #include "Player.hpp"
-
+#include "Game.hpp"
+#include "Constants.hpp"
+#include <SDL3/SDL.H>
+#include <iostream>
 namespace Engine {
-    Entity* Collision::goingToColide(Entity* entity, float dx, float dy, const std::vector<Entity*>& entities) {
-        Vec2 entityPos = entity->getPosition();
+    std::pair<int, int> getTilePosition(Entity* entity) {
+      int row = static_cast<int>(entity->tc.worldPosition.y) / GameConfig::TILE_SIZE;
+      int col = static_cast<int>(entity->tc.worldPosition.x) / GameConfig::TILE_SIZE;
+      return { row, col };
+    }
 
-        for (const auto& currentEntity : entities) {
-            if (currentEntity == entity || !currentEntity->isActive()) continue;
+    bool Collision::goingToColideRect(
+        const SDL_FRect& rect1,
+        const SDL_FRect& rect2
+    ) {
+        return (
+            rect1.x < rect2.x + rect2.w &&
+            rect1.x + rect1.w > rect2.x &&
+            rect1.y < rect2.y + rect2.h &&
+            rect1.y + rect1.h > rect2.y
+           );
+    }
+    
+    Entity* Collision::goingToColide(
+        Entity* entity,
+        float dx,
+        float dy,
+        const std::vector<Entity*>& entities
+    ) {
+        SDL_FRect entityRect = entity->getColisionBox();
 
-            Vec2 currentEntityPos = currentEntity->getPosition();
-            
-            if (entityPos.x + dx < currentEntityPos.x + currentEntity->tc.w &&
-                entityPos.x + entity->tc.w + dx > currentEntityPos.x &&
-                entityPos.y + dy < currentEntityPos.y + currentEntity->tc.h &&
-                entityPos.y + entity->tc.h + dy > currentEntityPos.y)
-            {
-                return currentEntity;
+        entityRect.x += dx;
+        entityRect.y += dy;
+
+        for (const auto& otherEntity : entities) {
+            if (otherEntity == entity || !otherEntity->isActive())
+                continue;
+
+            SDL_FRect otherRect = otherEntity->getColisionBox();
+
+            if (goingToColideRect(entityRect, otherRect)) {
+                return otherEntity;
             }
         }
 
         return nullptr;
     }
+  
+       
+    bool Collision::colidingWithTile(
+        Entity* entity, 
+        float dx, 
+        float dy, 
+        int map[GameConfig::MAP_HEIGHT][GameConfig::MAP_WIDTH]) {
+        std::pair<int, int> currentTile = getTilePosition(entity);
+        int nextRow = currentTile.first < GameConfig::MAP_HEIGHT ? currentTile.first + 1 : currentTile.first;
+        std::cout << "next row: " << nextRow << '\n';
+        return false;
+    }
+   
 }

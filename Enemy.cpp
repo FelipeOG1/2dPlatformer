@@ -26,10 +26,11 @@ void Enemy::startHitAnimation(float deltatime) {
     setColor(defaultColor);
   }
 }
+
 void Enemy::update(float deltatime) {
   if (!isActive()) return;
   if (isHit) {
     startHitAnimation(deltatime);
-  }
+ }
     
 }
