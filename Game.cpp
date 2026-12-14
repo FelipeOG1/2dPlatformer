@@ -6,17 +6,6 @@
 //testing effectsd
 
 
-bool Game::reachedEndMap(Entity* entity, float dx, float dy) {
-    // checkd if any of player corners or sides colide with map end
-    Vec2 entityPos = entity->getPosition();
-    return (
-        entityPos.x + dx < 0 ||
-        entityPos.y + dy < 0 ||
-        entityPos.x + dx + entity->tc.w > GameConfig::WORLD_WIDTH ||
-        entityPos.y + dy + entity->tc.h > GameConfig::WORLD_HEIGHT 
-        );
-
-}
 void Game::drawMap() {
     for (int row = 0; row < GameConfig::MAP_HEIGHT; row++) {
         for (int col = 0; col < GameConfig::MAP_WIDTH; col++) {

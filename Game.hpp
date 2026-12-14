@@ -62,7 +62,6 @@ public:
     void spawnBullet(Vec2 pos, Entity* shooter);
     Entity* goingToColide(Entity* entity, float dx, float dy);
     bool goingToColideTile(Entity* entity, float dx, float dy);
-    void entityReachedEnd(Entity* entity);
     void tDamage(Entity* inflictor, Entity* attacker, float damage); //quake inspired
     void drawEntities();
     void updateEntities(float deltatime);

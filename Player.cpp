@@ -41,8 +41,7 @@ void Player::update(float deltatime) {
 
     auto canMove = [&](float dx, float dy) {
         return !gameContext->goingToColide(this, dx, dy) &&
-               !gameContext->goingToColideTile(this, dx, dy) &&
-               !gameContext->reachedEndMap(this, dx, dy);
+               !gameContext->goingToColideTile(this, dx, dy);
     };
 
     if (keystate[SDL_SCANCODE_W]) {
