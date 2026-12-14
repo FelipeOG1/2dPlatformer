@@ -9,7 +9,7 @@
 
 void Bullet::draw(Display& display, const Camera& camera) {
 	if (!isActive()) return;
-	Vec2 cameraPos = camera.getCameraPosition();
+  Vec2 cameraPos = camera.getCameraPosition();
   auto rect = this->getColisionBox();
   rect.x -= cameraPos.x;
   rect.y -= cameraPos.y;

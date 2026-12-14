@@ -13,16 +13,25 @@ class Game;
 class Weapon;
 class Rifle;
 
+
+enum class State {
+  IDLE,
+  JUMP
+};
+
 class Player : public Entity {
 private:
     Game* gameContext;
     float fireTimer;
     float fireRate;
 public:
+    State state;
+    
     Player(Vec2 spawnPosition, Game* context) : 
         Entity(spawnPosition, PlayerConfig::w, PlayerConfig::h, 200.0f, T_PLAYER, true, true),
         gameContext(context),
         fireTimer(0.0f),
+        state(State::IDLE),
         fireRate(0.2f) {}
 
     void shoot();
