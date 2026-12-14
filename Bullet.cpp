@@ -20,9 +20,9 @@ void Bullet::draw(Display& display, const Camera& camera) {
 }
 
 void Bullet::update(float deltatime) {
-	if (!isActive()) return;
+  if (!isActive()) return;
 	
-	float dx = mc.speed * deltatime;
+  float dx = mc.speed * deltatime;
 	
   Entity* colidingWith = gameContext->goingToColide(this, dx, 0.0f);
 
@@ -32,7 +32,7 @@ void Bullet::update(float deltatime) {
 	
 	if (colidingWith && colidingWith->type == T_ENEMY) {
 		setActive(false);
-		if (colidingWith->canTakeDamage) {
+	if (colidingWith->canTakeDamage) {
 			gameContext->tDamage(colidingWith, shooter, bulletDamage);
 		}
 	}
