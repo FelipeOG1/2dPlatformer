@@ -48,29 +48,62 @@ namespace Engine {
 
         return nullptr;
     }
+
+  bool Collision::colidingWithTile(
+      Entity* entity,
+      float dx,
+      float dy,
+      int map[GameConfig::MAP_HEIGHT][GameConfig::MAP_WIDTH]
+  ) {
+      std::pair<int, int> currentTile = getTilePosition(entity);
+      auto entityHitBox = entity->getColisionBox();
+
+      SDL_FRect projectedHitBox = entityHitBox;
+      projectedHitBox.x += dx;
+      projectedHitBox.y += dy;
+
+      int top{currentTile.first - 1};
+      int bottom{currentTile.first + 1};
+      int right{currentTile.second + 1};
+      int left{currentTile.second - 1};
+
+      std::array<std::pair<int, int>, 4> directions{
+          std::make_pair(top, currentTile.second),
+          std::make_pair(bottom, currentTile.second),
+          std::make_pair(currentTile.first, right),
+          std::make_pair(currentTile.first, left)
+      };
+
+      auto fromTileToRect = [](int row, int col) -> SDL_FRect {
+          const int tSize = GameConfig::TILE_SIZE;
+
+          return {
+              static_cast<float>(col * tSize),
+              static_cast<float>(row * tSize),
+              static_cast<float>(tSize),
+              static_cast<float>(tSize)
+          };
+      };
+
+      for (const auto& direction : directions) {
+          int row = direction.first;
+          int col = direction.second;
+
+          if (row < 0 || row >= GameConfig::MAP_HEIGHT ||
+              col < 0 || col >= GameConfig::MAP_WIDTH) {
+              continue;
+          }
+
+          if (map[row][col] == 1) {
+              SDL_FRect tileRect = fromTileToRect(row, col);
+
+              if (goingToColideRect(projectedHitBox, tileRect)) {
+                  return true;
+              }
+          }
+      }
+
+      return false;
+  }       
   
-       
-    bool Collision::colidingWithTile(
-        Entity* entity, 
-        float dx, 
-        float dy, 
-        int map[GameConfig::MAP_HEIGHT][GameConfig::MAP_WIDTH],
-        const Camera& camera) {
-        
-        std::pair<int, int> currentTile = getTilePosition(entity);
-        
-        int top{currentTile.first - 1};
-        int bottom{currentTile.first + 1};
-        int right{currentTile.second + 1};
-        int left{currentTile.second - 1};
-        
-        std::array<std::pair<int, int>, 4> directions{
-            std::make_pair(top, currentTile.second),
-            std::make_pair(bottom, currentTile.second),
-            std::make_pair(currentTile.first, right),
-            std::make_pair(currentTile.first, left),
-        };
-        
-        return false;
-    }
 }

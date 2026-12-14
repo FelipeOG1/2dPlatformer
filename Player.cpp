@@ -26,22 +26,30 @@ void Player::draw(Display& display, const Camera& camera) {
 	display.drawRect(rect, this->vc.color);
 }
 
+
+
 void Player::update(float deltatime) {
     if (!isActive()) return;
 
     const bool* keystate = SDL_GetKeyboardState(NULL);
 
-    if (fireTimer > 0.0f) fireTimer -= deltatime;
-    
+    if (fireTimer > 0.0f) {
+        fireTimer -= deltatime;
+    }
 
     const float movement = mc.speed * deltatime;
+
+    auto canMove = [&](float dx, float dy) {
+        return !gameContext->goingToColide(this, dx, dy) &&
+               !gameContext->goingToColideTile(this, dx, dy) &&
+               !gameContext->reachedEndMap(this, dx, dy);
+    };
 
     if (keystate[SDL_SCANCODE_W]) {
         float dx = 0.0f;
         float dy = -movement;
 
-        if (!gameContext->goingToColide(this, dx, dy) &&
-            !gameContext->reachedEndMap(this, dx, dy)) {
+        if (canMove(dx, dy)) {
             tc.worldPosition.y += dy;
         }
     }
@@ -50,8 +58,7 @@ void Player::update(float deltatime) {
         float dx = 0.0f;
         float dy = movement;
 
-        if (!gameContext->goingToColide(this, dx, dy) &&
-            !gameContext->reachedEndMap(this, dx, dy)) {
+        if (canMove(dx, dy)) {
             tc.worldPosition.y += dy;
         }
     }
@@ -60,8 +67,7 @@ void Player::update(float deltatime) {
         float dx = -movement;
         float dy = 0.0f;
 
-        if (!gameContext->goingToColide(this, dx, dy) &&
-            !gameContext->reachedEndMap(this, dx, dy)) {
+        if (canMove(dx, dy)) {
             tc.worldPosition.x += dx;
         }
     }
@@ -70,16 +76,12 @@ void Player::update(float deltatime) {
         float dx = movement;
         float dy = 0.0f;
 
-        if (!gameContext->goingToColide(this, dx, dy) &&
-            !gameContext->reachedEndMap(this, dx, dy)) {
+        if (canMove(dx, dy)) {
             tc.worldPosition.x += dx;
         }
     }
+
     if (keystate[SDL_SCANCODE_P]) {
         shoot();
-
     }
-
 }
-       
-

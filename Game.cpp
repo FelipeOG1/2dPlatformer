@@ -1,7 +1,6 @@
 #include "Game.hpp"
 #include "Vec2.hpp"
 #include "Colors.hpp"
-#include <iostream>
 #include "Constants.hpp"
 #include <math.h>
 //testing effectsd
@@ -75,7 +74,7 @@ Entity* Game::goingToColide(Entity* entity, float dx, float dy) {
 }
 
 bool Game::goingToColideTile(Entity* entity, float dx, float dy) {
-    return Engine::Collision::colidingWithTile(entity, dx, dy, map, camera);   
+    return Engine::Collision::colidingWithTile(entity, dx, dy, map);   
 }
 
 
