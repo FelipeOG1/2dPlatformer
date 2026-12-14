@@ -3,6 +3,7 @@
 #include "Colors.hpp"
 #include "Constants.hpp"
 #include <math.h>
+#include <string>
 //testing effectsd
 
 
@@ -96,10 +97,14 @@ void Game::start() {
         float deltatime = timer.getDeltaTime();
         updateEntities(deltatime);
         camera.followTarget(player, display);
+      
 
         display.clear();
+        
         drawMap();
         drawEntities();
+        
+        display.showDebugText(std::to_string(this->player.tc.worldPosition.x).c_str());
         display.present();
     }
 }

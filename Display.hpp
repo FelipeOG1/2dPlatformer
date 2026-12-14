@@ -21,6 +21,7 @@ public:
     ~Display();
 
     void setDrawColor(SDL_Color color);
+    bool showDebugText(const char* str);
     void clear();
     void present();
     void drawRect(SDL_FRect rect, SDL_Color color);
