@@ -103,8 +103,13 @@ void Game::start() {
         
         drawMap();
         drawEntities();
-        
-        display.showDebugText(std::to_string(this->player.tc.worldPosition.x).c_str());
+        display.showDebugText({
+          {"Player X", std::to_string(player.tc.worldPosition.x)},
+          {"Player Y", std::to_string(player.tc.worldPosition.y)},
+          {"Velocity", std::to_string(player.verticalVelocity)},
+          
+      });
+            
         display.present();
     }
 }

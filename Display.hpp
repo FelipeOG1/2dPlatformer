@@ -1,7 +1,7 @@
 #pragma once
 #include <SDL3/SDL.h>
-#include "Colors.hpp"
-
+#include <string>
+#include <vector>
 constexpr int SCREEN_WIDTH = 1280;
 constexpr int SCREEN_HEIGHT = 960;
 
@@ -20,8 +20,9 @@ public:
 
     ~Display();
 
+    
+    bool showDebugText(const std::vector<std::pair<std::string, std::string>>& properties);
     void setDrawColor(SDL_Color color);
-    bool showDebugText(const char* str);
     void clear();
     void present();
     void drawRect(SDL_FRect rect, SDL_Color color);

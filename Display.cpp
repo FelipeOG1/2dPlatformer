@@ -2,6 +2,7 @@
 #include "Entity.hpp"
 #include "Camera.hpp"
 #include "Vec2.hpp"
+#include "string"
 #include "Colors.hpp"
 #include <SDL3/SDL_render.h>
 
@@ -12,10 +13,15 @@ Display::~Display() {
     if (window) SDL_DestroyWindow(window);
 }
 
+bool Display::showDebugText(
+    const std::vector<std::pair<std::string, std::string>>& properties
+) {
+    for (int i = 0, gap = 30; i < properties.size(); i++, gap += 15) {
+        SDL_RenderDebugText(renderer, 10.0f, gap, properties[i].first.c_str());
+        SDL_RenderDebugText(renderer, 150.0f, gap, properties[i].second.c_str());
+    }
 
-bool Display::showDebugText(const char* str) {
-  return SDL_RenderDebugText(this->renderer, 30.0f, 30.0f, str);
-  
+    return true;
 }
 
 void Display::drawRect(SDL_FRect rect, SDL_Color color) {
