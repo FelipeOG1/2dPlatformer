@@ -6,6 +6,10 @@
 #include "Bullet.hpp"
 #include "Components.hpp"
 
+
+bool Player::isGrounded() {
+  return !canMove(0.0f, 1.0f);
+}
 bool Player::canMove(float dx, float dy) {
   return (
       !gameContext->goingToColide(this, dx, dy) &&
@@ -50,22 +54,16 @@ void Player::update(float deltatime) {
     const float movement = mc.speed * deltatime;
   
        
-    if (this->state == State::JUMP) {
-      this->verticalVelocity += gravity * deltatime;
+    this->verticalVelocity += gravity * deltatime;
 
       
-      float dx = 0.0f;
-      float dy = this->verticalVelocity * deltatime;
+    float dy = this->verticalVelocity * deltatime;
       
-      if (canMove(0.0f, dy)) {
-        this->tc.worldPosition.y += dy;
-      } else {
-        this->tc.worldPosition.y -= 2.0f;
-        this->state = State::IDLE;
-      } 
-      
-    }
-
+    if (canMove(0.0f, dy)) {
+      this->tc.worldPosition.y += dy;
+    } else {
+      this->verticalVelocity = 0.0f;
+    } 
     if (keystate[SDL_SCANCODE_W]) {
         float dx = 0.0f;
         float dy = -movement;
@@ -103,8 +101,8 @@ void Player::update(float deltatime) {
     }
 
     if (keystate[SDL_SCANCODE_P]) shoot();
-    if (keystate[SDL_SCANCODE_SPACE]) {
-      if (this->state == State::IDLE) jump();
+    if (keystate[SDL_SCANCODE_SPACE] && isGrounded()) {
+      jump();
     }
       
     

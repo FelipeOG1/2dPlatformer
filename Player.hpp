@@ -38,7 +38,8 @@ public:
         gravity(1500.0f),
         jumpForce(-600.0f),
         fireRate(0.2f) {}
-
+  
+    bool isGrounded();
     void shoot();
     void jump();
     void jumpAnimation();
