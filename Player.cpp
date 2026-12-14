@@ -6,7 +6,12 @@
 #include "Bullet.hpp"
 #include "Components.hpp"
 
-
+bool Player::canMove(float dx, float dy) {
+  return (
+      !gameContext->goingToColide(this, dx, dy) &&
+      !gameContext->goingToColideTile(this, dx, dy) 
+      );
+}
 void Player::jump() {
   this->state = State::JUMP;
 }
@@ -43,10 +48,7 @@ void Player::update(float deltatime) {
 
     const float movement = mc.speed * deltatime;
 
-    auto canMove = [&](float dx, float dy) {
-        return !gameContext->goingToColide(this, dx, dy) &&
-               !gameContext->goingToColideTile(this, dx, dy);
-    };
+       
     if (this->state == State::JUMP) {
       float dx = 0.0f;
       float dy = -movement;

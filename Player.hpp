@@ -36,7 +36,10 @@ public:
 
     void shoot();
     void jump();
+    void jumpAnimation();
+    bool canMove(float dx, float dy);
     void draw(Display& display, const Camera& camera) override;
     void update(float deltatime) override;
+    
     
 };
