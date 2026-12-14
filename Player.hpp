@@ -26,12 +26,17 @@ private:
     float fireRate;
 public:
     State state;
-    
+    float verticalVelocity;
+    float gravity;
+    float jumpForce;
     Player(Vec2 spawnPosition, Game* context) : 
         Entity(spawnPosition, PlayerConfig::w, PlayerConfig::h, 200.0f, T_PLAYER, true, true),
         gameContext(context),
         fireTimer(0.0f),
         state(State::IDLE),
+        verticalVelocity(0.0f),
+        gravity(1500.0f),
+        jumpForce(-600.0f),
         fireRate(0.2f) {}
 
     void shoot();

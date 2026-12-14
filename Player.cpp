@@ -14,6 +14,7 @@ bool Player::canMove(float dx, float dy) {
 }
 void Player::jump() {
   this->state = State::JUMP;
+  this->verticalVelocity = this->jumpForce;
 }
 void Player::shoot() {
     if (fireTimer <= 0.0f) {
@@ -47,16 +48,21 @@ void Player::update(float deltatime) {
     }
 
     const float movement = mc.speed * deltatime;
-
+  
        
     if (this->state == State::JUMP) {
-      float dx = 0.0f;
-      float dy = -movement;
+      this->verticalVelocity += gravity * deltatime;
+
       
+      float dx = 0.0f;
+      float dy = this->verticalVelocity * deltatime;
       
       if (canMove(0.0f, dy)) {
-        this->tc.worldPosition.y -= 0.5f;
-      }
+        this->tc.worldPosition.y += dy;
+      } else {
+        this->tc.worldPosition.y -= 2.0f;
+        this->state = State::IDLE;
+      } 
       
     }
 
@@ -97,8 +103,9 @@ void Player::update(float deltatime) {
     }
 
     if (keystate[SDL_SCANCODE_P]) shoot();
-    if (keystate[SDL_SCANCODE_SPACE]) jump();
-
+    if (keystate[SDL_SCANCODE_SPACE]) {
+      if (this->state == State::IDLE) jump();
+    }
       
     
 }
