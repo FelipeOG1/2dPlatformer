@@ -48,7 +48,7 @@ public:
 	SDL_Color getColor() const { return vc.color; }
 	void setPosition(Vec2 pos) { this->tc.worldPosition = pos; }
 	SDL_FRect getColisionBox() const {
-		return {
+	  return {
 			tc.worldPosition.x,
 			tc.worldPosition.y,
 			static_cast<float>(tc.w),

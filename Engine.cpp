@@ -2,8 +2,10 @@
 #include "Player.hpp"
 #include "Game.hpp"
 #include "Constants.hpp"
+#include "Camera.hpp"
 #include <SDL3/SDL.H>
 #include <iostream>
+
 namespace Engine {
     std::pair<int, int> getTilePosition(Entity* entity) {
       int row = static_cast<int>(entity->tc.worldPosition.y) / GameConfig::TILE_SIZE;
@@ -53,11 +55,16 @@ namespace Engine {
         Entity* entity, 
         float dx, 
         float dy, 
-        int map[GameConfig::MAP_HEIGHT][GameConfig::MAP_WIDTH]) {
+        int map[GameConfig::MAP_HEIGHT][GameConfig::MAP_WIDTH],
+        const Camera& camera) {
+        
         std::pair<int, int> currentTile = getTilePosition(entity);
-        int nextRow = currentTile.first < GameConfig::MAP_HEIGHT ? currentTile.first + 1 : currentTile.first;
-        std::cout << "next row: " << nextRow << '\n';
+        std::array<std::pair<int, int>, 4> directions{
+            std::make_pair(currentTile.first - 1, currentTile.second),
+            std::make_pair(currentTile.first + 1, currentTile.second),
+            std::make_pair(currentTile.first, currentTile.second + 1),
+            std::make_pair(currentTile.first, currentTile.second - 1),
+        };
         return false;
     }
-   
 }

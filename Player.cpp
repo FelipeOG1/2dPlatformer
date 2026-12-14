@@ -1,10 +1,7 @@
 #include "Player.hpp"
 #include "Camera.hpp"
 #include "Display.hpp"
-#include "Colors.hpp"
 #include "Engine.hpp"
-#include <array>
-#include "Constants.hpp"
 #include "Game.hpp"
 #include "Bullet.hpp"
 #include "Components.hpp"
@@ -20,25 +17,22 @@ void Player::shoot() {
 void Player::draw(Display& display, const Camera& camera) {
     if (!isActive()) return;
 	Vec2 cameraPos = camera.getCameraPosition();
-	SDL_FRect rect = {
-		this->tc.worldPosition.x - cameraPos.x,
-		this->tc.worldPosition.y - cameraPos.y,
-		this->tc.w,
-		this->tc.h
-	};
-	
-	display.drawRect(rect, vc.color);
+  auto rect = this->getColisionBox();
+  
+  rect.x -= cameraPos.x;
+  rect.y -= cameraPos.y;
+
+  
+	display.drawRect(rect, this->vc.color);
 }
 
 void Player::update(float deltatime) {
     if (!isActive()) return;
 
     const bool* keystate = SDL_GetKeyboardState(NULL);
-    gameContext->goingToColideTile(this, 0.0f, 0.0f);
 
-    if (fireTimer > 0.0f) {
-        fireTimer -= deltatime;
-    }
+    if (fireTimer > 0.0f) fireTimer -= deltatime;
+    
 
     const float movement = mc.speed * deltatime;
 

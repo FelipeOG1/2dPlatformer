@@ -50,7 +50,7 @@ public:
    
     Game() :
         display("2D Platformer"),
-        player({ 0.0f, (GameConfig::WORLD_HEIGHT - GameConfig::TILE_SIZE) - PlayerConfig::h}, this),
+        player({ GameConfig::TILE_SIZE, (GameConfig::WORLD_HEIGHT - GameConfig::TILE_SIZE) - PlayerConfig::h }, this),
         timer() {
         entities.reserve(GameConfig::MAX_NUM_ENTITIES);
         entities.push_back(&player);

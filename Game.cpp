@@ -21,15 +21,15 @@ bool Game::reachedEndMap(Entity* entity, float dx, float dy) {
 void Game::drawMap() {
     for (int row = 0; row < GameConfig::MAP_HEIGHT; row++) {
         for (int col = 0; col < GameConfig::MAP_WIDTH; col++) {
-            //tile pos : row * tile size col tile * size
-                SDL_FRect tileRect = {
-               static_cast<float>(col * GameConfig::TILE_SIZE - camera.getCameraPosition().x),
-               static_cast<float>(row * GameConfig::TILE_SIZE - camera.getCameraPosition().y),
-               static_cast<float>(GameConfig::TILE_SIZE),
-               static_cast<float>(GameConfig::TILE_SIZE),
-                };
-                display.drawRect(tileRect, Colors::BLUE);
-            
+               SDL_FRect tileRect = {
+				   static_cast<float>(col * GameConfig::TILE_SIZE - camera.getCameraPosition().x),
+				   static_cast<float>(row * GameConfig::TILE_SIZE - camera.getCameraPosition().y),
+				   static_cast<float>(GameConfig::TILE_SIZE),
+				   static_cast<float>(GameConfig::TILE_SIZE),
+				};
+               auto color = map[row][col] == 0 ? Colors::BLUE : Colors::GREEN;
+               display.drawRect(tileRect, color);
+             
         }
     }
 }
@@ -75,7 +75,7 @@ Entity* Game::goingToColide(Entity* entity, float dx, float dy) {
 }
 
 bool Game::goingToColideTile(Entity* entity, float dx, float dy) {
-    return Engine::Collision::colidingWithTile(entity, dx, dy, map);   
+    return Engine::Collision::colidingWithTile(entity, dx, dy, map, camera);   
 }
 
 
