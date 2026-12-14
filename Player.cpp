@@ -6,6 +6,10 @@
 #include "Bullet.hpp"
 #include "Components.hpp"
 
+
+void Player::jump() {
+  this->state = State::JUMP;
+}
 void Player::shoot() {
     if (fireTimer <= 0.0f) {
         Vec2 pos = getPosition();
@@ -43,6 +47,16 @@ void Player::update(float deltatime) {
         return !gameContext->goingToColide(this, dx, dy) &&
                !gameContext->goingToColideTile(this, dx, dy);
     };
+    if (this->state == State::JUMP) {
+      float dx = 0.0f;
+      float dy = -movement;
+      
+      
+      if (canMove(0.0f, dy)) {
+        this->tc.worldPosition.y -= 0.5f;
+      }
+      
+    }
 
     if (keystate[SDL_SCANCODE_W]) {
         float dx = 0.0f;
@@ -80,7 +94,9 @@ void Player::update(float deltatime) {
         }
     }
 
-    if (keystate[SDL_SCANCODE_P]) {
-        shoot();
-    }
+    if (keystate[SDL_SCANCODE_P]) shoot();
+    if (keystate[SDL_SCANCODE_SPACE]) jump();
+
+      
+    
 }

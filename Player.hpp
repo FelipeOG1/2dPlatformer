@@ -35,6 +35,8 @@ public:
         fireRate(0.2f) {}
 
     void shoot();
+    void jump();
     void draw(Display& display, const Camera& camera) override;
     void update(float deltatime) override;
+    
 };
