@@ -3,8 +3,7 @@
 #include "Constants.hpp"
 #include "Camera.hpp"
 #include <SDL3/SDL.H>
-#include <exception>
-
+#include <cmath>
 namespace Engine {
     std::pair<int, int> getTilePosition(Entity* entity) {
       int row = static_cast<int>(entity->tc.worldPosition.y) / GameConfig::TILE_SIZE;
@@ -56,24 +55,18 @@ namespace Engine {
       int map[GameConfig::MAP_HEIGHT][GameConfig::MAP_WIDTH]
   ) {
       std::pair<int, int> currentTile = getTilePosition(entity);
-      auto entityHitBox = entity->getColisionBox();
+      const int tileSize = GameConfig::TILE_SIZE;
 
-      SDL_FRect projectedHitBox = entityHitBox;
+      SDL_FRect projectedHitBox = entity->getColisionBox();
       projectedHitBox.x += dx;
       projectedHitBox.y += dy;
+      
+      int colMin = std::floor(projectedHitBox.x / tileSize);
+      int colMax = std::floor((projectedHitBox.x + projectedHitBox.w - 0.001f) / tileSize);
 
-      int top{currentTile.first - 1};
-      int bottom{currentTile.first + 1};
-      int right{currentTile.second + 1};
-      int left{currentTile.second - 1};
-
-      std::array<std::pair<int, int>, 4> directions{
-          std::make_pair(top, currentTile.second),
-          std::make_pair(bottom, currentTile.second),
-          std::make_pair(currentTile.first, right),
-          std::make_pair(currentTile.first, left)
-      };
-
+      int rowMin = std::floor(projectedHitBox.y / tileSize);
+      int rowMax = std::floor((projectedHitBox.y + projectedHitBox.h - 0.001f) / tileSize);
+        
       auto fromTileToRect = [](int row, int col) -> SDL_FRect {
           const int tSize = GameConfig::TILE_SIZE;
 
@@ -84,25 +77,19 @@ namespace Engine {
               static_cast<float>(tSize)
           };
       };
-
-      for (const auto& direction : directions) {
-          int row = direction.first;
-          int col = direction.second;
-
-          if (row < 0 || row >= GameConfig::MAP_HEIGHT ||
-              col < 0 || col >= GameConfig::MAP_WIDTH) {
-              continue;
+      
+      for (int row = rowMin; row <= rowMax; row++) {
+        for (int col = colMin; col <= colMax; col++) {
+          
+          if (row < 0 || row >= GameConfig::MAP_HEIGHT || col < 0 || col >= GameConfig::MAP_WIDTH) continue;
+            
+          if (map[row][col] == 1 && goingToColideRect(projectedHitBox, fromTileToRect(row, col))) {
+            return true;
+            
           }
-
-          if (map[row][col] == 1) {
-              SDL_FRect tileRect = fromTileToRect(row, col);
-
-              if (goingToColideRect(projectedHitBox, tileRect)) {
-                  return true;
-              }
-          }
+        }
       }
-
+      
       return false;
   }       
   
