@@ -1,10 +1,9 @@
 #include "Engine.hpp"
 #include "Player.hpp"
-#include "Game.hpp"
 #include "Constants.hpp"
 #include "Camera.hpp"
 #include <SDL3/SDL.H>
-#include <iostream>
+#include <exception>
 
 namespace Engine {
     std::pair<int, int> getTilePosition(Entity* entity) {
@@ -59,12 +58,19 @@ namespace Engine {
         const Camera& camera) {
         
         std::pair<int, int> currentTile = getTilePosition(entity);
+        
+        int top{currentTile.first - 1};
+        int bottom{currentTile.first + 1};
+        int right{currentTile.second + 1};
+        int left{currentTile.second - 1};
+        
         std::array<std::pair<int, int>, 4> directions{
-            std::make_pair(currentTile.first - 1, currentTile.second),
-            std::make_pair(currentTile.first + 1, currentTile.second),
-            std::make_pair(currentTile.first, currentTile.second + 1),
-            std::make_pair(currentTile.first, currentTile.second - 1),
+            std::make_pair(top, currentTile.second),
+            std::make_pair(bottom, currentTile.second),
+            std::make_pair(currentTile.first, right),
+            std::make_pair(currentTile.first, left),
         };
+        
         return false;
     }
 }
