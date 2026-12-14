@@ -10,12 +10,10 @@
 void Bullet::draw(Display& display, const Camera& camera) {
 	if (!isActive()) return;
 	Vec2 cameraPos = camera.getCameraPosition();
-    SDL_FRect rect = {
-		this->tc.worldPosition.x - cameraPos.x,
-		this->tc.worldPosition.y - cameraPos.y,
-		this->tc.w,
-		this->tc.h
-	};
+  auto rect = this->getColisionBox();
+  rect.x -= cameraPos.x;
+  rect.y -= cameraPos.y;
+
 	display.drawRect(rect, Colors::GREEN);
 }
 
