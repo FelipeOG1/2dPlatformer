@@ -49,8 +49,8 @@ void Enemy::startHitAnimation(float deltatime) {
 
 void Enemy::patrol(float deltatime) {
   float mov = this->mc.speed * deltatime;
-  if (canMove(mov, 0.0f)) {
-    
+  
+  if (canMove(mov, 0.0f)) {  
     this->tc.worldPosition.x += mov;
   }
   
