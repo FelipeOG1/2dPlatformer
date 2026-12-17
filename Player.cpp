@@ -12,9 +12,9 @@ Player::Player(Vec2 spawnPosition, Game* context)
     fireTimer(0.0f),
     state(State::IDLE),
     verticalVelocity(0.0f),
-    gravity(3.3f),
-    jumpForce(600.0f),
-    fireRate(0.3f) {}
+    gravity(1500.0f),
+    jumpForce(600.0),
+    fireRate(0.3f){}
 
 bool Player::isGrounded() {
   return !canMove(0.0f, 1.0f);
@@ -28,7 +28,7 @@ bool Player::canMove(float dx, float dy) {
 }
 void Player::jump() {
   this->state = State::JUMP;
-  this->verticalVelocity = this->jumpForce;
+  this->verticalVelocity = -this->jumpForce;
 }
 
 void Player::shoot() {
@@ -112,13 +112,8 @@ void Player::update(float deltatime) {
     }
 
     if (keystate[SDL_SCANCODE_P]) shoot();
-    if (keystate[SDL_SCANCODE_SPACE]) {
-        this->gravity += 300.f;
-        SDL_Log("PLAYER CONSTRUCTOR: %p", (void*)this);
-        SDL_Log("gravity: %f", gravity);
-        SDL_Log("jumpForce: %f", jumpForce);
-
-      jump();
+    if (keystate[SDL_SCANCODE_SPACE] && isGrounded()) {
+        jump();
     }
       
     

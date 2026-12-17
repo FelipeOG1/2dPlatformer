@@ -7,6 +7,8 @@
 //testing effectsd
 
 
+
+
 void Game::drawMap() {
     for (int row = 0; row < GameConfig::MAP_HEIGHT; row++) {
         for (int col = 0; col < GameConfig::MAP_WIDTH; col++) {
@@ -23,12 +25,17 @@ void Game::drawMap() {
     }
 }
 
+void Game::spawnEntityMiddleRow(Entity *entity, int xPos) {
+  auto yPos = static_cast<float>(GameConfig::MAP_HEIGHT / 2 * GameConfig::TILE_SIZE - (GameConfig::TILE_SIZE + entity->tc.h));
+  entity->setPosition(Vec2(xPos, yPos));
+  entity->setActive(true);
+  entities.push_back(entity);
+}
+
 void Game::initEnemies(int nEnemies) {
-  float yPos{400.0f}, xPos{400.0f};
-  for (int i=0; i < std::min(nEnemies, GameConfig::MAX_ENEMIES); ++i, yPos+=200) {
-    Enemy& currEnemy = enemies[i];
-    currEnemy.setPosition({xPos, yPos}); currEnemy.setActive(true);
-    entities.push_back(&currEnemy);
+  int xPos = GameConfig::TILE_SIZE + PlayerConfig::w;
+  for (int i{0}; i < std::min(nEnemies, GameConfig::MAX_ENEMIES); i++, xPos += xPos) {
+    spawnEntityMiddleRow(&enemies[i], xPos);
   }
 }
 
@@ -41,9 +48,7 @@ std::pair<int, int> Game::getTilePosition(Entity* entity) {
 
 void Game::tDamage(Entity* inflictor, Entity* attacker, float damage) {
     inflictor->takeDamage(damage);
-    inflictor->tc.worldPosition.x += 20.0;
-    inflictor->isHit = true;
-    if (inflictor->hc.health <= 0.0f) {
+    inflictor->tc.worldPosition.x += 20.0; inflictor->isHit = true; if (inflictor->hc.health <= 0.0f) {
         inflictor->setActive(false);
     }
 }
