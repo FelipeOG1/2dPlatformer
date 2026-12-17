@@ -48,9 +48,10 @@ std::pair<int, int> Game::getTilePosition(Entity* entity) {
 
 void Game::tDamage(Entity* inflictor, Entity* attacker, float damage) {
     inflictor->takeDamage(damage);
-    inflictor->tc.worldPosition.x += 20.0; inflictor->isHit = true; if (inflictor->hc.health <= 0.0f) {
-        inflictor->setActive(false);
-    }
+    inflictor->tc.worldPosition.x += 20.0; 
+    inflictor->isHit = true; 
+    if (inflictor->hc.health <= 0.0f) inflictor->setActive(false);
+    
 }
 
 void Game::spawnBullet(Vec2 pos, Entity* shooter) {
