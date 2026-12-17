@@ -5,15 +5,18 @@
 #include "Colors.hpp"
 #include <SDL3/SDL.h>
 
+
+
+Enemy::Enemy() : Entity({0.0f, 0.0f}, 32, 60, 200.0f, T_ENEMY, true, false) {};
+Enemy::Enemy(Vec2 spawnPosition) : Entity(spawnPosition, 100, 100, 200.0f, T_ENEMY, true, false) {};
+
 void Enemy::draw(Display& display, const Camera& camera) {
 	if (!isActive()) return;
+  
 	Vec2 cameraPos = camera.getCameraPosition();
-	SDL_FRect rect = {
-		this->tc.worldPosition.x - cameraPos.x,
-		this->tc.worldPosition.y - cameraPos.y,
-		this->tc.w,
-		this->tc.h
-	};
+  SDL_FRect rect = this->getColisionBox();
+  rect.x -= cameraPos.x;
+  rect.y -= cameraPos.y;
 	
 	display.drawRect(rect, vc.color);
 }

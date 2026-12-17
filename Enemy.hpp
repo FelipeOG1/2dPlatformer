@@ -9,11 +9,8 @@ class Enemy : public Entity {
   float animationTimer = 0.0f;
   SDL_Color defaultColor = Colors::PINK;
 public:
-    Enemy() : Entity({0.0f, 0.0f}, 32, 32, 200.0f, T_ENEMY, true, false) {}
-    
-    Enemy(Vec2 spawnPosition)
-        : Entity(spawnPosition, 100, 100, 200.0f, T_ENEMY, true, false) {}
-
+    Enemy();    
+    Enemy(Vec2 spawnPosition);
     void draw(Display& display, const Camera& camera) override;
     void update(float deltatime) override;   
     void startHitAnimation(float deltatime);
