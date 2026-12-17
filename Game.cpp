@@ -18,7 +18,7 @@ void Game::drawMap() {
 				   static_cast<float>(GameConfig::TILE_SIZE),
 				   static_cast<float>(GameConfig::TILE_SIZE),
 				};
-               auto color = map[row][col] == 0 ? Colors::BLUE : Colors::GREEN;
+               auto color = map[row][col] == 0 ? Colors::BLACK : Colors::GREEN;
                display.drawRect(tileRect, color);
              
         }
@@ -33,8 +33,9 @@ void Game::spawnEntityMiddleRow(Entity *entity, int xPos) {
 }
 
 void Game::initEnemies(int nEnemies) {
-  int xPos = GameConfig::TILE_SIZE + PlayerConfig::w;
+  int xPos = GameConfig::TILE_SIZE + PlayerConfig::w + 100;
   for (int i{0}; i < std::min(nEnemies, GameConfig::MAX_ENEMIES); i++, xPos += xPos) {
+    enemies[i].gameContext = this;
     spawnEntityMiddleRow(&enemies[i], xPos);
   }
 }

@@ -57,7 +57,7 @@ public:
         entities.reserve(GameConfig::MAX_NUM_ENTITIES);
         entities.push_back(&player);
         for (Bullet& b : bullets) b.setGameContext(this);   
-        initEnemies(20);
+        initEnemies(1);
     }
 
     
