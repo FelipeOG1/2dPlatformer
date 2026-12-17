@@ -5,18 +5,23 @@
 #include "Components.hpp"
 #include "Colors.hpp"
 
-class Game;
 
+enum class AIState {
+  PATROL,
+  ATTACK
+};
+
+class Game;
 class Enemy : public Entity {
   float animationTimer = 0.0f;
   SDL_Color defaultColor = Colors::PINK;
   bool canMove(float dx, float dy);
   bool isGrounded();
-
   void updateAI(float deltatime);
+  void patrol(float deltatime);
   
 public:
-  
+    AIState state;
     Game* gameContext;
     Enemy();    
     Enemy(Vec2 spawnPosition, Game* gameContext);

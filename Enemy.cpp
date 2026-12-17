@@ -7,7 +7,9 @@
 #include "Game.hpp"
 
 
-Enemy::Enemy() : Entity({0.0f, 0.0f}, 32, 60, 200.0f, T_ENEMY, true, false) {};
+Enemy::Enemy() : 
+  Entity({0.0f, 0.0f}, 32, 60, 200.0f, T_ENEMY, true, false),
+  state(AIState::PATROL){};
 Enemy::Enemy(Vec2 spawnPosition, Game* gameContext) :
   Entity(spawnPosition, 100, 100, 200.0f, T_ENEMY, true, false),
   gameContext(gameContext) {};
@@ -45,17 +47,35 @@ void Enemy::startHitAnimation(float deltatime) {
   }
 }
 
-
+void Enemy::patrol(float deltatime) {
+  float mov = this->mc.speed * deltatime;
+  if (canMove(mov, 0.0f)) {
+    
+    this->tc.worldPosition.x += mov;
+  }
+  
+}
 
 void Enemy::updateAI(float deltatime) {
-  float mov = mc.speed * deltatime;
-  if (canMove(mov, 0.0f) && isGrounded()) tc.worldPosition.x += mov;
+  switch(this->state) {
+    case AIState::PATROL:
+      patrol(deltatime);
+    
+    case AIState::ATTACK:
+      
+      break;
+      
+    
+      
+  };
   
 }
 
 void Enemy::update(float deltatime) {
   if (!isActive()) return;
+  
   updateAI(deltatime);
+  
   if (isHit) {
     startHitAnimation(deltatime);
   }
