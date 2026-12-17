@@ -1,4 +1,3 @@
-#pragma message("PLAYER.CPP IS BEING RECOMPILED")
 #include "Player.hpp"
 #include "Camera.hpp"
 #include "Display.hpp"
@@ -15,12 +14,7 @@ Player::Player(Vec2 spawnPosition, Game* context)
     verticalVelocity(0.0f),
     gravity(3.3f),
     jumpForce(600.0f),
-    fireRate(0.3f)
-{
-    SDL_Log("PLAYER CONSTRUCTOR: %p", (void*)this);
-    SDL_Log("gravity: %f", gravity);
-    SDL_Log("jumpForce: %f", jumpForce);
-}
+    fireRate(0.3f) {}
 
 bool Player::isGrounded() {
   return !canMove(0.0f, 1.0f);
