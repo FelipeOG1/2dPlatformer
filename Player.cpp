@@ -1,3 +1,4 @@
+#pragma message("PLAYER.CPP IS BEING RECOMPILED")
 #include "Player.hpp"
 #include "Camera.hpp"
 #include "Display.hpp"
@@ -6,10 +7,25 @@
 #include "Bullet.hpp"
 #include "Components.hpp"
 
+Player::Player(Vec2 spawnPosition, Game* context)
+    : Entity(spawnPosition, PlayerConfig::w, PlayerConfig::h, 200.0f, T_PLAYER, true, true),
+    gameContext(context),
+    fireTimer(0.0f),
+    state(State::IDLE),
+    verticalVelocity(0.0f),
+    gravity(3.3f),
+    jumpForce(600.0f),
+    fireRate(0.3f)
+{
+    SDL_Log("PLAYER CONSTRUCTOR: %p", (void*)this);
+    SDL_Log("gravity: %f", gravity);
+    SDL_Log("jumpForce: %f", jumpForce);
+}
 
 bool Player::isGrounded() {
   return !canMove(0.0f, 1.0f);
 }
+
 bool Player::canMove(float dx, float dy) {
   return (
       !gameContext->goingToColide(this, dx, dy) &&
@@ -20,6 +36,7 @@ void Player::jump() {
   this->state = State::JUMP;
   this->verticalVelocity = this->jumpForce;
 }
+
 void Player::shoot() {
     if (fireTimer <= 0.0f) {
         Vec2 pos = getPosition();
@@ -101,7 +118,12 @@ void Player::update(float deltatime) {
     }
 
     if (keystate[SDL_SCANCODE_P]) shoot();
-    if (keystate[SDL_SCANCODE_SPACE] && isGrounded()) {
+    if (keystate[SDL_SCANCODE_SPACE]) {
+        this->gravity += 300.f;
+        SDL_Log("PLAYER CONSTRUCTOR: %p", (void*)this);
+        SDL_Log("gravity: %f", gravity);
+        SDL_Log("jumpForce: %f", jumpForce);
+
       jump();
     }
       
