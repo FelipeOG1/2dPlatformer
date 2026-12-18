@@ -1,16 +1,19 @@
 #pragma once
 #include <SDL3/SDL.h>
 #include <string>
+#include <sys/types.h>
 #include <vector>
+
 constexpr int SCREEN_WIDTH = 1280;
 constexpr int SCREEN_HEIGHT = 960;
 
-
+struct Vec2;
 class Entity;
 class Display {
 private:
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
+    
 
 public:
 	Display(const char* window_name) {
@@ -19,8 +22,8 @@ public:
 	}
 
     ~Display();
-
-    
+    void renderCircle(Vec2 center, float r, SDL_Color color);
+    void renderPoint(float x, float y, SDL_Color color);
     bool showDebugText(const std::vector<std::pair<std::string, std::string>>& properties);
     void setDrawColor(SDL_Color color);
     void clear();

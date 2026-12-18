@@ -4,6 +4,7 @@
 #include "Vec2.hpp"
 #include "string"
 #include "Colors.hpp"
+#include <SDL3/SDL_clipboard.h>
 #include <SDL3/SDL_render.h>
 
 
@@ -24,6 +25,56 @@ bool Display::showDebugText(
     return true;
 }
 
+void Display::renderCircle(Vec2 center, float r, SDL_Color color) {
+  
+  setDrawColor(Colors::GREEN);
+  
+  // Bresenham's circle algorithm
+  // e = (x + 1, y)
+  // se (right and down) (x + 1 , y - 1)
+  // dp = decision point
+  
+  float x{0.0f}, y{r};
+  
+  // render center
+  SDL_RenderPoint(renderer, center.x + x, center.y + y);
+  SDL_RenderPoint(renderer, center.x - x, center.y + y);
+  SDL_RenderPoint(renderer, center.x + x, center.y - y);
+  SDL_RenderPoint(renderer, center.x - x, center.y - y);
+
+  SDL_RenderPoint(renderer, center.x + y, center.y + x);
+  SDL_RenderPoint(renderer, center.x - y, center.y + x);
+  SDL_RenderPoint(renderer, center.x + y, center.y - x);
+  SDL_RenderPoint(renderer, center.x - y, center.y - x);
+
+
+  for (float dp{1.0f - r}; x <= y;) {
+    if (dp < 0) {
+      dp = dp + 2.0f*x + 3.0f;
+      x += 1.0f;
+    } else {
+      dp = dp + 2.0f*(x - y) + 5.0f;
+      x += 1.0f; y -= 1.0f;
+    }
+    setDrawColor(color);
+    SDL_RenderPoint(renderer, center.x + x, center.y + y);
+    SDL_RenderPoint(renderer, center.x - x, center.y + y);
+    SDL_RenderPoint(renderer, center.x + x, center.y - y);
+    SDL_RenderPoint(renderer, center.x - x, center.y - y);
+
+    SDL_RenderPoint(renderer, center.x + y, center.y + x);
+    SDL_RenderPoint(renderer, center.x - y, center.y + x);
+    SDL_RenderPoint(renderer, center.x + y, center.y - x);
+    SDL_RenderPoint(renderer, center.x - y, center.y - x);
+    
+  }
+ 
+}
+void Display::renderPoint(float x, float y, SDL_Color color) {
+  setDrawColor(color);
+  SDL_RenderPoint(renderer, x, y);
+}
+
 void Display::drawRect(SDL_FRect rect, SDL_Color color) {
     setDrawColor(color);
     SDL_RenderRect(this->renderer, &rect); 
@@ -41,3 +92,4 @@ void Display::clear() {
 void Display::present() {
     SDL_RenderPresent(renderer);
 }
+
