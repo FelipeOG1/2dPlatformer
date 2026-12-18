@@ -4,11 +4,16 @@
 #include <SDL3/SDL.h>
 #include "Components.hpp"
 #include "Colors.hpp"
-
+class Entity;
 
 enum class AIState {
   PATROL,
   ATTACK
+};
+
+enum class Direction {
+  RIGHT,
+  LEFT
 };
 
 class Game;
@@ -19,10 +24,13 @@ class Enemy : public Entity {
   bool isGrounded();
   void updateAI(float deltatime);
   void patrol(float deltatime);
+  Entity* otherIsOnRadius(float dx, float dy);
   
 public:
+    Direction direction;
     AIState state;
     Game* gameContext;
+    float radius;
     Enemy();    
     Enemy(Vec2 spawnPosition, Game* gameContext);
     void draw(Display& display, const Camera& camera) override;

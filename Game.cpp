@@ -9,7 +9,7 @@
 void Game::drawMap() {
     for (int row = 0; row < GameConfig::MAP_HEIGHT; row++) {
         for (int col = 0; col < GameConfig::MAP_WIDTH; col++) {
-               SDL_FRect tileRect = {
+            SDL_FRect tileRect = {
 				   static_cast<float>(col * GameConfig::TILE_SIZE - camera.getCameraPosition().x),
 				   static_cast<float>(row * GameConfig::TILE_SIZE - camera.getCameraPosition().y),
 				   static_cast<float>(GameConfig::TILE_SIZE),
@@ -24,8 +24,12 @@ void Game::drawMap() {
 
 void Game::spawnEntityMiddleRow(Entity *entity, int xPos) {
   auto yPos = static_cast<float>(GameConfig::MAP_HEIGHT / 2 * GameConfig::TILE_SIZE - (GameConfig::TILE_SIZE + entity->tc.h));
-  entity->setPosition(Vec2(xPos, yPos));
+  xPos = static_cast<float>(xPos);
+  Vec2 spawnPosition(xPos, yPos);
+  entity->spawnPosition = spawnPosition;
+  entity->setPosition(spawnPosition);
   entity->setActive(true);
+  
   entities.push_back(entity);
 }
 
@@ -65,9 +69,11 @@ Entity* Game::goingToColide(Entity* entity, float dx, float dy) {
     return Engine::Collision::goingToColide(entity, dx, dy, entities);   
 }
 
+
 bool Game::goingToColideTile(Entity* entity, float dx, float dy) {
     return Engine::Collision::colidingWithTile(entity, dx, dy, map);   
 }
+
 
 
 void Game::drawEntities() {
@@ -83,6 +89,9 @@ void Game::updateEntities(float deltatime) {
         bullet.update(deltatime);
     } 
 }
+
+
+
 void Game::start() {
     bool isRunning = true;
     SDL_Event event;
@@ -105,13 +114,16 @@ void Game::start() {
         
         drawMap();
         drawEntities();
+        Enemy e1 = enemies[0];
+        
         display.showDebugText({
-          {"Player X", std::to_string(player.tc.worldPosition.x)},
-          {"Player Y", std::to_string(player.tc.worldPosition.y)},
-          {"Velocity", std::to_string(player.verticalVelocity)},
+          {"Enemy X", std::to_string(e1.tc.worldPosition.x)},
+          {"Spawn x", std::to_string(e1.spawnPosition.x)},
+          {"player y", std::to_string(player.tc.worldPosition.y)},
           
       });
-            
+        
+        display.renderCircle({e1.tc.worldPosition.x - camera.getCameraPosition().x, e1.tc.worldPosition.y - camera.getCameraPosition().y}, e1.radius, Colors::RED);
         display.present();
     }
 }

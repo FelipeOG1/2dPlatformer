@@ -1,4 +1,5 @@
 #include "Engine.hpp"
+#include "Enemy.hpp"
 #include "Player.hpp"
 #include "Constants.hpp"
 #include "Camera.hpp"
@@ -91,6 +92,25 @@ namespace Engine {
       }
       
       return false;
-  }       
-  
+  }
+
+  Entity* Collision::isOnEntityRad(Enemy* enemy, float dx, float dy, const std::vector<Entity*>& entities) {
+    Vec2 enemyPos = enemy->tc.worldPosition; 
+    Vec2 center(enemyPos.x + dx, enemyPos.y + dy);
+    
+    for (const auto& entity : entities) {
+      if (entity == enemy || !entity->isActive()) continue;
+      
+      Vec2 enPos = entity->getPosition();
+      float d2=
+        (enPos.x - center.x) * (enPos.x - center.x) +
+        (enPos.y - center.y) * (enPos.y - center.y);
+      float r2 = enemy->radius * enemy->radius;
+      
+      if (d2 <= r2) return entity;
+              
+    }
+    return nullptr;
+
+  }
 }

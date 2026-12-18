@@ -17,10 +17,8 @@ class Game {
 
 private:
     Display display;
-    Player player;
     Timer timer;
     Camera camera;
-    std::vector<Entity*> entities;
     std::array<Bullet, GameConfig::MAX_NUM_BULLETS> bullets;
     std::array<Enemy, GameConfig::MAX_ENEMIES> enemies;
     void spawnEntityMiddleRow(Entity* entity, int xPos);
@@ -49,6 +47,8 @@ private:
     };
     void initEnemies(int nEnemies);
 public:
+    std::vector<Entity*> entities;
+    Player player;
    //
     Game() :
         display("2D Platformer"),
