@@ -24,9 +24,11 @@ class Enemy : public Entity {
   bool isGrounded();
   void updateAI(float deltatime);
   void patrol(float deltatime);
+  void attack(float deltatime);
   Entity* otherIsOnRadius(float dx, float dy);
-  
 public:
+    float fireTimer;
+    float fireRate;
     Direction direction;
     AIState state;
     Game* gameContext;

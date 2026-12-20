@@ -33,7 +33,7 @@ void Player::jump() {
 
 void Player::shoot() {
     if (fireTimer <= 0.0f) {
-        Vec2 pos = getPosition();
+        Vec2 pos = this->getPosition();
         pos.x += tc.w;
         gameContext->spawnBullet(pos, this);
         fireTimer += fireRate;

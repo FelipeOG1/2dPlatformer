@@ -10,7 +10,9 @@
 Enemy::Enemy() : 
   Entity({0.0f, 0.0f}, 32, 60, 200.0f, T_ENEMY, true, false),
   state(AIState::PATROL),
-  radius(100.0f),
+  radius(300.0f),
+  fireTimer(0.0f),
+  fireRate(0.3f),
   direction(Direction::RIGHT){};
 
 Enemy::Enemy(Vec2 spawnPosition, Game* gameContext) :
@@ -69,8 +71,7 @@ void Enemy::patrol(float deltatime) {
       break;
       
     case Direction::LEFT:
-      mov = -mov;
-      if (canMove(-mov, 0.0f)) this->tc.worldPosition.x += mov;
+      if (canMove(-mov, 0.0f)) this->tc.worldPosition.x -= mov;
       if (isOnSpawnPosition) this->direction = Direction::RIGHT;
       break;
   }
@@ -78,12 +79,31 @@ void Enemy::patrol(float deltatime) {
   Entity* onRadius = otherIsOnRadius(mov,0.0f);
   if (onRadius == &this->gameContext->player) {
     SDL_Log("Player is on!!");
+    this->state = AIState::ATTACK;
     
   }
   //if (otherIsOnRadius(mov, 0.0f)) this->tc.worldPosition.y -= mov;
   
 }
 
+
+void Enemy::attack(float deltatime) {
+  float mov = this->mc.speed * deltatime;
+  Entity* onRadius = otherIsOnRadius(mov, 0.0f);
+  
+  if (onRadius == &this->gameContext->player) {
+    if (fireTimer <= 0.0f) {
+      Vec2 bulletPosition = this->getPosition();
+      bulletPosition.x += this->tc.w;
+      gameContext->spawnBullet(bulletPosition, this);
+      fireTimer += fireRate;
+    }
+   
+  } else {
+    this->state = AIState::PATROL;
+  }
+
+}
 void Enemy::updateAI(float deltatime) {
   switch(this->state) {
     case AIState::PATROL:
@@ -91,7 +111,7 @@ void Enemy::updateAI(float deltatime) {
     
     case AIState::ATTACK:
       
-      break;
+      attack(deltatime);
       
     
       

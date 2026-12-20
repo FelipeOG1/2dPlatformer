@@ -86,7 +86,7 @@ void Game::drawEntities() {
 void Game::updateEntities(float deltatime) {
     for (auto& entity : entities) entity->update(deltatime);
     for (Bullet& bullet : bullets) {
-        bullet.update(deltatime);
+        if (bullet.isActive()) bullet.update(deltatime);
     } 
 }
 
