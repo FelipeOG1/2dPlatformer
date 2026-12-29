@@ -57,7 +57,6 @@ void Enemy::startHitAnimation(float deltatime) {
   }
 }
 
-
 void Enemy::patrol(float deltatime) {
   float mov = this->mc.speed * deltatime;
   float maxRight = 200.0f;
@@ -100,6 +99,7 @@ void Enemy::attack(float deltatime) {
     }
    
   } else {
+    fireTimer -= fireRate;
     this->state = AIState::PATROL;
   }
 

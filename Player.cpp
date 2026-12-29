@@ -112,9 +112,8 @@ void Player::update(float deltatime) {
     }
 
     if (keystate[SDL_SCANCODE_P]) shoot();
-    if (keystate[SDL_SCANCODE_SPACE] && isGrounded()) {
-        jump();
-    }
+    if (keystate[SDL_SCANCODE_SPACE] && isGrounded()) jump();
+    
       
     
 }
