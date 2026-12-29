@@ -31,11 +31,11 @@ void Player::jump() {
   this->verticalVelocity = -this->jumpForce;
 }
 
-void Player::shoot(float deltatime) {
+void Player::shoot() {
     if (fireTimer <= 0.0f) {
         Vec2 pos = this->getPosition();
         pos.x += tc.w;
-        gameContext->spawnBullet(pos, this, {mc.speed * deltatime, mc.speed * deltatime});
+        gameContext->spawnBullet(pos, this, {1.0f, 0.0f});
         fireTimer += fireRate;
     }
 }
@@ -111,7 +111,7 @@ void Player::update(float deltatime) {
         }
     }
 
-    if (keystate[SDL_SCANCODE_P]) shoot(deltatime);
+    if (keystate[SDL_SCANCODE_P]) shoot();
     if (keystate[SDL_SCANCODE_SPACE] && isGrounded()) jump();
     
       

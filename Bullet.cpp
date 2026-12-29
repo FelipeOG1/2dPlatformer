@@ -38,7 +38,7 @@ void Bullet::update(float deltatime) {
       if (colidingWith->canTakeDamage) gameContext->tDamage(colidingWith, shooter, bulletDamage);
       setActive(false);
     }
- 
+  
   tc.worldPosition.x += dx;
   tc.worldPosition.y += dy;
   
