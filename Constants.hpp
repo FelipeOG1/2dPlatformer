@@ -17,9 +17,8 @@ namespace GameConfig {
 
 namespace PlayerConfig {
 	constexpr int w = 32;
-	constexpr int h = 32;
+	constexpr int h = 60;
 	
-		
 }
 	
 
