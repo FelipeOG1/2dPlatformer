@@ -6,6 +6,11 @@
 #include "Colors.hpp"
 #include "Game.hpp"
 #include  <iostream>
+Bullet::Bullet() :
+        Entity({ 0.0f, 0.0f }, 10, 10, 1000.0f, T_BULLET, false, false),
+        bulletDamage(15.0f),
+        gameContext(nullptr),
+        shooter(nullptr) {}
 
 void Bullet::draw(Display& display, const Camera& camera) {
 	if (!isActive()) return;
