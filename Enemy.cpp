@@ -99,7 +99,6 @@ void Enemy::attack(float deltatime) {
     }
    
   } else {
-    fireTimer -= fireRate;
     this->state = AIState::PATROL;
   }
 
@@ -123,6 +122,9 @@ void Enemy::update(float deltatime) {
   if (!isActive()) return;
   
   updateAI(deltatime);
+  if (fireTimer > 0.0f) {
+      fireTimer -= deltatime;
+    }
   
   if (isHit) {
     startHitAnimation(deltatime);
