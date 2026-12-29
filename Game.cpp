@@ -54,12 +54,13 @@ void Game::tDamage(Entity* inflictor, Entity* attacker, float damage) {
     if (inflictor->hc.health <= 0.0f) inflictor->setActive(false);
 }
 
-void Game::spawnBullet(Vec2 pos, Entity* shooter) {
+void Game::spawnBullet(Vec2 pos, Entity* shooter, Vec2 direction) {
     for (Bullet& bullet : bullets) {
         if (!bullet.isActive()) {
             bullet.setActive(true);
             bullet.tc.worldPosition = pos;
             bullet.setShooter(shooter);
+            bullet.direction = direction;
             break;
         }
     }

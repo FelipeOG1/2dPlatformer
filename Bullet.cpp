@@ -10,6 +10,7 @@ Bullet::Bullet() :
         Entity({ 0.0f, 0.0f }, 10, 10, 1000.0f, T_BULLET, false, false),
         bulletDamage(15.0f),
         gameContext(nullptr),
+        direction({0.0f, 0.0f}),
         shooter(nullptr) {}
 
 void Bullet::draw(Display& display, const Camera& camera) {
@@ -24,20 +25,21 @@ void Bullet::draw(Display& display, const Camera& camera) {
 
 void Bullet::update(float deltatime) {
   if (!isActive()) return;
+  float dx = (deltatime * mc.speed) * direction.x;
+  float dy = (deltatime * mc.speed) * direction.y;
+ 
+  
 	
-  float dx = mc.speed * deltatime;
-  float dy = mc.speed * deltatime;
+  Entity* colidingWith = gameContext->goingToColide(this, dx, dy);
   
-  Entity* colidingWith = gameContext->goingToColide(this, dx, 0.0f);
-  
-  if (gameContext->goingToColideTile(this, dx, 0.0f)) setActive(false);
+  if (gameContext->goingToColideTile(this, dx, dy)) setActive(false);
       
   if (colidingWith && colidingWith != shooter) {
       if (colidingWith->canTakeDamage) gameContext->tDamage(colidingWith, shooter, bulletDamage);
       setActive(false);
     }
  
-  tc.worldPosition.y -= dy;
-  tc.worldPosition.x -= dx;
+  tc.worldPosition.x += dx;
+  tc.worldPosition.y += dy;
   
 }

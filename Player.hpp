@@ -33,7 +33,7 @@ public:
     Player(Vec2 spawnPosition, Game* context);
         
     bool isGrounded();
-    void shoot();
+    void shoot(float deltatime);
     void jump();
     void jumpAnimation();
     bool canMove(float dx, float dy);

@@ -7,7 +7,8 @@
 #include <SDL3/SDL.h>
 #include "Game.hpp"
 #include "Engine.hpp"
-Enemy::Enemy() : 
+#include <cmath>
+Enemy::Enemy(): 
   Entity({0.0f, 0.0f}, 32, 60, 200.0f, T_ENEMY, true, false),
   state(AIState::PATROL),
   radius(300.0f),
@@ -19,7 +20,22 @@ Enemy::Enemy(Vec2 spawnPosition, Game* gameContext) :
   Entity(spawnPosition, 100, 100, 200.0f, T_ENEMY, true, false),
   gameContext(gameContext) {};
 
+void Enemy::shoot() {
+  Vec2 playerPos = this->gameContext->player.getPosition();
+  Vec2 direction = { playerPos.x - tc.worldPosition.x, playerPos.y - tc.worldPosition.y };
+  float magnitude = std::sqrt((direction.x * direction.x) + (direction.y * direction.y));
+  direction.x /= magnitude;
+  direction.y /= magnitude;
+  
+  if (fireTimer <= 0.0f) {
+    
+    Vec2 bulletPosition = this->getPosition();
+    bulletPosition.x += this->tc.w;
+    gameContext->spawnBullet(bulletPosition, this, direction);
+    fireTimer += fireRate;
+  }
 
+}
 
 Entity* Enemy::otherIsOnRadius(float dx, float dy) {
   auto other = Engine::Collision::isOnEntityRad(this, dx, dy, this->gameContext->entities);
@@ -91,13 +107,7 @@ void Enemy::attack(float deltatime) {
   Entity* onRadius = otherIsOnRadius(mov, 0.0f);
   
   if (onRadius == &this->gameContext->player) {
-    if (fireTimer <= 0.0f) {
-      Vec2 bulletPosition = this->getPosition();
-      bulletPosition.x += this->tc.w;
-      gameContext->spawnBullet(bulletPosition, this);
-      fireTimer += fireRate;
-    }
-   
+      shoot();
   } else {
     this->state = AIState::PATROL;
   }
@@ -109,9 +119,9 @@ void Enemy::updateAI(float deltatime) {
       patrol(deltatime);
     
     case AIState::ATTACK:
-      
+    
       attack(deltatime);
-      
+     
     
       
   };

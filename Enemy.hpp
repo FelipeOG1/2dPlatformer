@@ -36,7 +36,8 @@ public:
     Enemy();    
     Enemy(Vec2 spawnPosition, Game* gameContext);
     void draw(Display& display, const Camera& camera) override;
-    void update(float deltatime) override;   
+    void update(float deltatime) override;  
+    void shoot();
     void startHitAnimation(float deltatime);
        
 };

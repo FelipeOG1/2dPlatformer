@@ -10,9 +10,11 @@ class Bullet : public Entity {
     Game* gameContext;
     Entity* shooter; // who spawned the bullet
 public:
+    Vec2 direction;
     Bullet();   
     void draw(Display& display, const Camera& camera) override;
     void update(float deltatime) override;
+    void shoot();
     void setGameContext(Game* context) { gameContext = context; };
     void setShooter(Entity* entity) { shooter = entity; };
 };

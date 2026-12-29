@@ -63,7 +63,7 @@ public:
     
     void start();
     std::vector<Entity*>& getEntities() { return entities; }
-    void spawnBullet(Vec2 pos, Entity* shooter);
+    void spawnBullet(Vec2 pos, Entity* shooter, Vec2 direction);
     Entity* goingToColide(Entity* entity, float dx, float dy);
     bool goingToColideTile(Entity* entity, float dx, float dy);
     void tDamage(Entity* inflictor, Entity* attacker, float damage); //quake inspired
