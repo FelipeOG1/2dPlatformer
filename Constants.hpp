@@ -10,14 +10,15 @@ namespace GameConfig {
 
   constexpr int MAX_NUM_ENTITIES = 300;
   constexpr int MAX_NUM_BULLETS  = 300;
-  constexpr int MAX_ENEMIES = 200; 
-  
+  constexpr int MAX_ENEMIES = 200;
+  constexpr float RENDER_SCALE = 1.0f;
 }
 
 
 namespace PlayerConfig {
 	constexpr int w = 32;
 	constexpr int h = 60;
+
 	
 }
 	

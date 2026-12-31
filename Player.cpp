@@ -39,15 +39,16 @@ void Player::shoot() {
         fireTimer += fireRate;
     }
 }
-void Player::draw(Display& display, const Camera& camera) {
-    if (!isActive()) return;
-	Vec2 cameraPos = camera.getCameraPosition();
-  auto rect = this->getColisionBox();
-  
-  rect.x -= cameraPos.x;
-  rect.y -= cameraPos.y;
 
-  
+void Player::draw(Display& display, const Camera& camera) {
+  if (!isActive()) return;
+	Vec2 cameraPos = camera.getCameraPosition();
+
+
+  //render colision box
+  auto rect = this->getColisionBox();
+  rect.x -= cameraPos.x;
+  rect.y -= cameraPos.y; 
 	display.drawRect(rect, this->vc.color);
 }
 

@@ -29,5 +29,6 @@ public:
     void clear();
     void present();
     void drawRect(SDL_FRect rect, SDL_Color color);
+
     SDL_Renderer* get_render() const { return renderer; }
 };

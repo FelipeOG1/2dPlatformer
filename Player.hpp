@@ -5,7 +5,8 @@
 #include "Entity.hpp"
 #include "Constants.hpp"
 #include "Components.hpp"
-
+#include "Sprite.hpp"
+#include "vector"
 class Display;
 class Camera;
 class Bullet;
@@ -29,6 +30,8 @@ public:
     float verticalVelocity;
     float gravity;
     float jumpForce;
+    Sprite idleSprite;
+    std::vector<Sprite> sprites;
     
     Player(Vec2 spawnPosition, Game* context);
         

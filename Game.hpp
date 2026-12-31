@@ -71,5 +71,6 @@ public:
     void updateEntities(float deltatime);
     void drawMap();
     bool reachedEndMap(Entity* entity, float dx, float dy);
+    void loadPlayerSprites();
     std::pair<int, int> getTilePosition(Entity* entity);
 };

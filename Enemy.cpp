@@ -99,8 +99,6 @@ void Enemy::patrol(float deltatime) {
   }
   
 }
-
-
 void Enemy::attack(float deltatime) {
   float mov = this->mc.speed * deltatime;
   Entity* onRadius = otherIsOnRadius(mov, 0.0f);
