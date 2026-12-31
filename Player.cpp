@@ -43,7 +43,8 @@ void Player::shoot() {
 void Player::draw(Display& display, const Camera& camera) {
   if (!isActive()) return;
   Vec2 cameraPos = camera.getCameraPosition();
-  auto currentSprite = this->sprites[0];
+  auto currSprite = this->sprites[0];
+  
   
   SDL_FRect dst{
     tc.worldPosition.x
@@ -61,16 +62,14 @@ void Player::draw(Display& display, const Camera& camera) {
   };
   
   SDL_FRect src = {
-      FRAME_WIDTH,    // X in spritesheet
+      FRAME_WIDTH * currSprite.currentFrame ,    // X in spritesheet
       0.0f,    // Y in spritesheet
       128.0f,  // Frame width
       160.0f   // Frame height
   };
 
-  display.renderTexture(src, dst, currentSprite.texture);
+  display.renderTexture(src, dst, currSprite.texture);
 }
-
-
 
 void Player::update(float deltatime) {
     if (!isActive()) return;
@@ -80,7 +79,11 @@ void Player::update(float deltatime) {
     if (fireTimer > 0.0f) {
         fireTimer -= deltatime;
     }
-
+    auto currSprite = this->sprites[0];
+    if (currSprite.nextFrameTimer > 0.0f) currSprite.nextFrameTimer -= deltatime;
+    
+    currSprite.currentFrame = currSprite.nextFrameTimer <= 0.0f ? (currSprite.currentFrame + 1) % currSprite.totalFrames : currSprite.currentFrame;
+    
     const float movement = mc.speed * deltatime;
   
        
@@ -132,7 +135,6 @@ void Player::update(float deltatime) {
 
     if (keystate[SDL_SCANCODE_P]) shoot();
     if (keystate[SDL_SCANCODE_SPACE] && isGrounded()) jump();
-    
       
     
 }

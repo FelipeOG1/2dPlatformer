@@ -8,15 +8,10 @@
 #include "Sprite.hpp"
 //testing effectsd
 
-
-
-
 void Game::loadPlayerSprites() {
   Sprite idleSprite("assets/player_blue_idle-sheet.png", display.renderer, 3);
   player.sprites.push_back(idleSprite);
   assert(idleSprite.texture);
-  
-    
 }
 void Game::drawMap() {
     for (int row = 0; row < GameConfig::MAP_HEIGHT; row++) {

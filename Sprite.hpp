@@ -17,20 +17,23 @@ struct Sprite {
   SDL_Surface* surface;
   int totalFrames;
   float nextFrameTimer;
+  float frameDuration;
   
   Sprite() : 
     texture(nullptr), 
     currentFrame(0), 
     surface(nullptr), 
     totalFrames(0),
-    nextFrameTimer(0.0f){}
+    nextFrameTimer(0.0f),
+    frameDuration(0.10f){}
   
   Sprite(std::string_view assetDir, SDL_Renderer* renderer, int totalFrames) : 
     texture(nullptr), 
     currentFrame(0), 
     surface(nullptr), 
     totalFrames(totalFrames),
-    nextFrameTimer(0.0f) {
+    nextFrameTimer(0.0f),
+    frameDuration(0.10f) {
       
     //TODO decide how to handle errors.
     SDL_Surface* surface = SDL_LoadPNG(assetDir.data());
