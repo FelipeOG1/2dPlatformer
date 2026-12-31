@@ -13,7 +13,7 @@ Enemy::Enemy():
   state(AIState::PATROL),
   radius(300.0f),
   fireTimer(0.0f),
-  fireRate(0.3f),
+  fireRate(1.0f),
   direction(Direction::RIGHT){};
 
 Enemy::Enemy(Vec2 spawnPosition, Game* gameContext) :
@@ -78,26 +78,25 @@ void Enemy::patrol(float deltatime) {
   float maxRight = 200.0f;
   bool hitRightGoal = this->tc.worldPosition.x - this->spawnPosition.x >= maxRight;
   bool isOnSpawnPosition = this->tc.worldPosition.x <= this->spawnPosition.x;
-  
-  switch (this->direction) {
-    case Direction::RIGHT:
-      if (canMove(mov, 0.0f)) this->tc.worldPosition.x += mov;  
-      if (hitRightGoal) this->direction = Direction::LEFT;
-      break;
-      
-    case Direction::LEFT:
-      if (canMove(-mov, 0.0f)) this->tc.worldPosition.x -= mov;
-      if (isOnSpawnPosition) this->direction = Direction::RIGHT;
-      break;
+  #ifdef MOV
+    switch (this->direction) {
+      case Direction::RIGHT:
+        if (canMove(mov, 0.0f)) this->tc.worldPosition.x += mov;  
+        if (hitRightGoal) this->direction = Direction::LEFT;
+        break;
+        
+      case Direction::LEFT:
+        if (canMove(-mov, 0.0f)) this->tc.worldPosition.x -= mov;
+        if (isOnSpawnPosition) this->direction = Direction::RIGHT;
+        break;
   }
+  #endif
   
   Entity* onRadius = otherIsOnRadius(mov,0.0f);
   if (onRadius == &this->gameContext->player) {
     SDL_Log("Player is on!!");
     this->state = AIState::ATTACK;
-    
   }
-  //if (otherIsOnRadius(mov, 0.0f)) this->tc.worldPosition.y -= mov;
   
 }
 
