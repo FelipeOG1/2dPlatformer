@@ -74,6 +74,10 @@ void Display::renderPoint(float x, float y, SDL_Color color) {
   setDrawColor(color);
   SDL_RenderPoint(renderer, x, y);
 }
+void Display::renderTexture(SDL_FRect src, SDL_FRect dst, SDL_Texture* texture) {
+  SDL_RenderTexture(this->renderer, texture, &src, &dst);
+}
+
 
 void Display::drawRect(SDL_FRect rect, SDL_Color color) {
     setDrawColor(color);

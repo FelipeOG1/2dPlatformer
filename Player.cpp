@@ -42,14 +42,32 @@ void Player::shoot() {
 
 void Player::draw(Display& display, const Camera& camera) {
   if (!isActive()) return;
-	Vec2 cameraPos = camera.getCameraPosition();
+  Vec2 cameraPos = camera.getCameraPosition();
+  auto currentSprite = this->sprites[0];
+  
+  SDL_FRect dst{
+    tc.worldPosition.x
+        + (tc.w - RENDER_WIDTH) / 2.0f
+        - cameraPos.x,
 
+    tc.worldPosition.y
+        + tc.h
+        - RENDER_HEIGHT
+        - cameraPos.y
+        + SPRITEOFFSET,
 
-  //render colision box
-  auto rect = this->getColisionBox();
-  rect.x -= cameraPos.x;
-  rect.y -= cameraPos.y; 
-	display.drawRect(rect, this->vc.color);
+    RENDER_WIDTH,
+    RENDER_HEIGHT
+  };
+  
+  SDL_FRect src = {
+      FRAME_WIDTH,    // X in spritesheet
+      0.0f,    // Y in spritesheet
+      128.0f,  // Frame width
+      160.0f   // Frame height
+  };
+
+  display.renderTexture(src, dst, currentSprite.texture);
 }
 
 

@@ -10,12 +10,12 @@ constexpr int SCREEN_HEIGHT = 960;
 struct Vec2;
 class Entity;
 class Display {
-private:
-    SDL_Window* window = nullptr;
-    SDL_Renderer* renderer = nullptr;
-    
+   
 
 public:
+  SDL_Window* window = nullptr;
+  SDL_Renderer* renderer = nullptr;
+  
 	Display(const char* window_name) {
 		window = SDL_CreateWindow(window_name, SCREEN_WIDTH, SCREEN_HEIGHT, 0);
 		renderer = SDL_CreateRenderer(window, nullptr);
@@ -29,6 +29,5 @@ public:
     void clear();
     void present();
     void drawRect(SDL_FRect rect, SDL_Color color);
-
-    SDL_Renderer* get_render() const { return renderer; }
+    void renderTexture(SDL_FRect src, SDL_FRect dst, SDL_Texture* texture);
 };

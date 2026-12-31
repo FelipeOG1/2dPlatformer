@@ -10,21 +10,32 @@ constexpr float SPRITEOFFSET = 30.0f;
 const float RENDER_WIDTH = FRAME_WIDTH * GameConfig::RENDER_SCALE;
 const float RENDER_HEIGHT = FRAME_HEIGHT * GameConfig::RENDER_SCALE;
 
-  
+
 struct Sprite {
   SDL_Texture* texture;
   int currentFrame;
   SDL_Surface* surface;
-  int n_frames;
+  int totalFrames;
+  float nextFrameTimer;
   
-  Sprite() : texture(nullptr), currentFrame(0), surface(nullptr), n_frames(0) {}
+  Sprite() : 
+    texture(nullptr), 
+    currentFrame(0), 
+    surface(nullptr), 
+    totalFrames(0),
+    nextFrameTimer(0.0f){}
   
-  Sprite(std::string_view assetDir, SDL_Renderer* renderer, int n_frames) : texture(nullptr), currentFrame(0), surface(nullptr), n_frames(n_frames) {
+  Sprite(std::string_view assetDir, SDL_Renderer* renderer, int totalFrames) : 
+    texture(nullptr), 
+    currentFrame(0), 
+    surface(nullptr), 
+    totalFrames(totalFrames),
+    nextFrameTimer(0.0f) {
+      
     //TODO decide how to handle errors.
     SDL_Surface* surface = SDL_LoadPNG(assetDir.data());
     this->texture = SDL_CreateTextureFromSurface(renderer, surface);
     if (texture) std::cout << assetDir << " " << "loaded";
-      
   }
   
   ~Sprite() {
