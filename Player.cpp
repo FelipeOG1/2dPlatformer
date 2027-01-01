@@ -43,7 +43,7 @@ void Player::shoot() {
 void Player::draw(Display& display, const Camera& camera) {
   if (!isActive()) return;
   Vec2 cameraPos = camera.getCameraPosition();
-  auto currSprite = this->sprites[0];
+  const auto& currSprite = this->sprites[0];
   
   
   SDL_FRect dst{
@@ -62,7 +62,7 @@ void Player::draw(Display& display, const Camera& camera) {
   };
   
   SDL_FRect src = {
-      FRAME_WIDTH * currSprite.currentFrame ,    // X in spritesheet
+      FRAME_WIDTH * currSprite.currentFrame,    // X in spritesheet
       0.0f,    // Y in spritesheet
       128.0f,  // Frame width
       160.0f   // Frame height
@@ -75,14 +75,23 @@ void Player::update(float deltatime) {
     if (!isActive()) return;
 
     const bool* keystate = SDL_GetKeyboardState(NULL);
-
     if (fireTimer > 0.0f) {
         fireTimer -= deltatime;
     }
-    auto currSprite = this->sprites[0];
-    if (currSprite.nextFrameTimer > 0.0f) currSprite.nextFrameTimer -= deltatime;
     
-    currSprite.currentFrame = currSprite.nextFrameTimer <= 0.0f ? (currSprite.currentFrame + 1) % currSprite.totalFrames : currSprite.currentFrame;
+    auto& currSprite = this->sprites[0];
+    
+    if (currSprite.nextFrameTimer <= 0.0f) {
+      
+      currSprite.currentFrame =  (currSprite.currentFrame + 1) % currSprite.totalFrames;
+      currSprite.nextFrameTimer += currSprite.frameDuration;
+      
+    } else {
+      
+      currSprite.nextFrameTimer -= deltatime;
+    } 
+
+  
     
     const float movement = mc.speed * deltatime;
   

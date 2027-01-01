@@ -9,7 +9,7 @@
 //testing effectsd
 
 void Game::loadPlayerSprites() {
-  Sprite idleSprite("assets/player_blue_idle-sheet.png", display.renderer, 3);
+  Sprite idleSprite("assets/player_idle.png", display.renderer, 5);
   player.sprites.push_back(idleSprite);
   assert(idleSprite.texture);
 }
